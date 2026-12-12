@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import VideoShowcase from "../components/VideoShowcase";
 
 export default function AboutUsPage() {
   return (
@@ -146,6 +147,8 @@ export default function AboutUsPage() {
           </div>
         </article>
       </section>
+
+      <VideoShowcase />
 
       <section className="about-us-summary">
         <div className="summary-card">

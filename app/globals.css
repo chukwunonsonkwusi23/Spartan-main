@@ -252,6 +252,15 @@ h1, h2, h3, p { margin-top: 0; }
 .deployment-card span { position: absolute; left: 18px; right: 18px; bottom: 18px; padding: 12px; background: rgba(7,24,39,.88); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .deployments-section > .primary-link { margin: 0 auto; }
 
+.video-showcase { max-width: var(--max); margin: 110px auto; }
+.video-showcase-heading { margin-bottom: 30px; }
+.video-showcase-heading > div { max-width: 720px; }
+.video-showcase-heading p { max-width: 620px; margin: 16px 0 0; color: var(--muted); line-height: 1.7; }
+.video-showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.video-showcase-card { min-width: 0; border: 1px solid var(--line); background: #fff; }
+.video-showcase-card video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--black); }
+.video-showcase-card h3 { margin: 0; padding: 16px 20px; color: var(--navy); font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; text-transform: capitalize; }
+
 .client-band {
   max-width: var(--max);
   margin: 110px auto;
@@ -490,9 +499,10 @@ h1, h2, h3, p { margin-top: 0; }
   .authority-copy { padding: 38px 24px; }
   .authority-copy h2, .section-heading h2, .deployment-heading h2, .client-band h2, .request-copy h2, .contract-band h2 { font-size: 42px; }
 
-  .services-section, .testimonials { max-width: calc(100% - 32px); margin: 72px auto; }
+  .services-section, .testimonials, .video-showcase { max-width: calc(100% - 32px); margin: 72px auto; }
   .section-heading { display: grid; gap: 18px; align-items: start; }
   .service-grid, .testimonial-grid { grid-template-columns: 1fr; }
+  .video-showcase-grid { grid-template-columns: 1fr; }
   .deployment-grid { grid-template-columns: 1fr 1fr; }
   .deployment-card { height: 260px; }
   .deployments-section { padding: 72px 16px; }

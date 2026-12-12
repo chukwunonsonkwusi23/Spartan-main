@@ -17,6 +17,7 @@ import {
   Users
 } from "lucide-react";
 import { serviceItems } from "./services/data";
+import VideoShowcase from "./components/VideoShowcase";
 
 const testimonials = [
   {
@@ -249,6 +250,8 @@ export default function Home() {
           </div>
           <Link href="/deployments" className="primary-link">View deployment portfolio <ArrowRight size={17} /></Link>
         </section>
+
+        <VideoShowcase />
 
         <section className="client-band">
           <div>
