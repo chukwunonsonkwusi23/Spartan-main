@@ -1,496 +1,330 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { serviceItems } from "./services/data";
 import {
-  BookOpen,
-  Calendar,
+  ArrowRight,
   Camera,
-  Car,
   CarFront,
-  ChevronDown,
-  Cpu,
-  Facebook,
-  GraduationCap,
-  Instagram,
-  Linkedin,
-  Mail,
-  MapPin,
-  Menu,
-  Navigation2,
+  Check,
+  ChevronRight,
+  Clock3,
+  Globe2,
   Phone,
-  Send,
   ShieldCheck,
   Star,
-  Truck,
-  Twitter,
-  Users,
-  X
+  Users
 } from "lucide-react";
-
-const navGroups = [
-  {
-    label: "About us",
-    items: [
-      {
-        label: "Company Overview",
-        href: "/about-us"
-      }
-    ]
-  },
-  {
-    label: "Our services",
-    items: serviceItems.map((service) => ({
-      label: service.title,
-      href: service.href
-    }))
-  }
-];
-
-const services = serviceItems.map((item) => {
-  let Icon = Users;
-
-  if (item.slug === "physical-security") Icon = ShieldCheck;
-  if (item.slug === "secured-mobility") Icon = Truck;
-  if (item.slug === "mobile-car-rental") Icon = Car;
-  if (item.slug === "professional-drone-operative-service") Icon = Camera;
-  if (item.slug === "security-trainings") Icon = BookOpen;
-  if (item.slug === "suv-car-rental") Icon = CarFront;
-  if (item.slug === "secure-mobility-event-services") Icon = Navigation2;
-  if (item.slug === "luxury-car-rental") Icon = Star;
-
-  return { ...item, Icon };
-});
-
-const sliderImages = [
-  "/images/Men on suit 1.jpg",
-  "/images/Men on suit 5.jpg",
-  "/images/Men on suit 7.jpg",
-  "/images/Men on suit 11.jpg",
-  "/images/Men on suit 4.jpg",
-  "/images/SPARTANS SECURITY.jpeg"
-];
-
-const homepageVideos = [
-  "/videos/VIDEO-2026-06-16-13-12-38.mp4",
-  "/videos/Video Show.mp4"
-];
+import { serviceItems } from "./services/data";
 
 const testimonials = [
   {
-    quote:
-      "Their consistency continues to impress me. Every engagement reflects professionalism, expertise, and genuine commitment to service.",
+    quote: "The team delivered a calm, polished presence for our event and managed every arrival with precision.",
     name: "Fahreed Abiola",
-    location: "Victoria Island, Lagos",
+    context: "Private event client",
     image: "/images/couple.jpg"
   },
   {
-    quote:
-      "The customer service is exceptional; proactive, responsive, and personal. Their solutions have streamlined our operations.",
+    quote: "Professional, responsive and highly dependable. Their secure mobility support improved our executive schedule.",
     name: "Sandra Okoye",
-    location: "Abuja, FCT",
+    context: "Corporate client",
     image: "/images/img.jpg"
   },
   {
-    quote:
-      "They handled every aspect of our engagement with precision and warmth. I have confidence knowing the team is always reachable.",
+    quote: "Every detail was handled discreetly. We had complete confidence knowing the Spartans team was in control.",
     name: "Jide Adams",
-    location: "Ikoyi, Lagos",
+    context: "VIP transport client",
+    image: "/images/family pic.jpg"
+  },
+  {
+    quote: "Add client feedback about the professionalism, reliability and quality of the deployed security team.",
+    name: "Client Name",
+    context: "Client category",
+    image: "/images/couple.jpg"
+  },
+  {
+    quote: "Add client feedback about the service experience and the team's responsiveness.",
+    name: "Client Name",
+    context: "Client category",
+    image: "/images/img.jpg"
+  },
+  {
+    quote: "Add client feedback about event coverage, crowd control or executive protection.",
+    name: "Client Name",
+    context: "Client category",
+    image: "/images/family pic.jpg"
+  },
+  {
+    quote: "Add client feedback about secure mobility, airport pickup or executive transportation.",
+    name: "Client Name",
+    context: "Client category",
+    image: "/images/couple.jpg"
+  },
+  {
+    quote: "Add client feedback about a corporate contract, institutional assignment or long-term partnership.",
+    name: "Client Name",
+    context: "Client category",
+    image: "/images/img.jpg"
+  },
+  {
+    quote: "Add client feedback about their overall experience with 300 Spartans.",
+    name: "Client Name",
+    context: "Client category",
     image: "/images/family pic.jpg"
   }
 ];
 
-function slugify(value) {
-  return value
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
+const deploymentItems = [
+  { label: "Corporate assignments", image: "/images/Men on suit 5.jpg" },
+  { label: "Weddings & private events", image: "/images/Men on suit 7.jpg" },
+  { label: "Executive protection", image: "/images/Men on suit 11.jpg" },
+  { label: "Secure mobility", image: "/images/spartan 3.jpg" }
+];
+
+function iconForService(slug) {
+  if (slug.includes("mobility") || slug.includes("secure-mobility")) return CarFront;
+  if (slug.includes("drone")) return Camera;
+  if (slug.includes("training")) return Users;
+  if (slug.includes("rental")) return CarFront;
+  return ShieldCheck;
 }
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState(null);
   const [slideIndex, setSlideIndex] = useState(0);
-  const [videoSlideIndex, setVideoSlideIndex] = useState(0);
   const [formStatus, setFormStatus] = useState("");
-
-  const whatsappNumber = "2349064982248";
-  const phoneNumber = "+2349064982248";
-
-  // Form handling local states
   const [formData, setFormData] = useState({
     name: "",
+    phone: "",
     email: "",
     service: "",
+    date: "",
+    location: "",
+    officers: "",
+    duration: "",
+    budget: "",
     message: ""
   });
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setSlideIndex((index) => (index + 1) % sliderImages.length);
+      setSlideIndex((current) => (current + 1) % deploymentItems.length);
     }, 5000);
-
     return () => clearInterval(timer);
   }, []);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (formStatus) setFormStatus("");
-  };
+  function handleInputChange(event) {
+    const { name, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: value }));
+    setFormStatus("");
+  }
 
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-
-    const messageText = `Hello 300 Spartans, I would like to request a service.%0A%0A` +
-      `*Name:* ${encodeURIComponent(formData.name)}%0A` +
-      `*Email:* ${encodeURIComponent(formData.email)}%0A` +
-      `*Service Required:* ${encodeURIComponent(formData.service)}%0A` +
-      `*Message Details:* ${encodeURIComponent(formData.message)}`;
-
-    setFormStatus("Your enquiry is being prepared in WhatsApp.");
-    window.open(`https://wa.me/${whatsappNumber}?text=${messageText}`, "_blank", "noopener,noreferrer");
-  };
+  function handleFormSubmit(event) {
+    event.preventDefault();
+    const lines = [
+      "Hello 300 Spartans, I would like to request a professional security quotation.",
+      "",
+      `Name: ${formData.name}`,
+      `Phone / WhatsApp: ${formData.phone}`,
+      `Email: ${formData.email}`,
+      `Service: ${formData.service}`,
+      `Assignment date: ${formData.date}`,
+      `Location: ${formData.location}`,
+      `Officers required: ${formData.officers}`,
+      `Duration: ${formData.duration}`,
+      `Budget range: ${formData.budget || "Not provided"}`,
+      `Message: ${formData.message}`
+    ];
+    setFormStatus("Preparing your WhatsApp enquiry...");
+    window.open(
+      `https://wa.me/2349064982248?text=${encodeURIComponent(lines.join("\n"))}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }
 
   return (
     <>
-      <header className="site-header">
-        <a href="#home" className="brand" aria-label="300 Spartans home">
-          <Image src="/images/logo.jpg" alt="300 Spartans" width={82} height={82} priority />
-        </a>
-        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Open menu">
-          <Menu size={24} />
-        </button>
-        <nav className={`main-nav ${menuOpen ? "is-open" : ""}`}>
-          <button className="close-menu" onClick={() => setMenuOpen(false)} aria-label="Close menu">
-            <X size={22} />
-          </button>
-          {navGroups.map((group) => (
-            <div className="nav-item" key={group.label}>
-              <button onClick={() => setOpenDropdown(openDropdown === group.label ? null : group.label)}>
-                {group.label} <ChevronDown size={16} />
-              </button>
-              <div className={`dropdown ${openDropdown === group.label ? "is-open" : ""}`}>
-                {group.items.map((item) => {
-                  const label = typeof item === "string" ? item : item.label;
-                  const href = typeof item === "string" ? `#${slugify(item)}` : item.href;
-                  const description = typeof item === "object" ? item.description : null;
-
-                  return (
-                    <a href={href} key={label} onClick={() => setMenuOpen(false)} className={description ? "dropdown-service-item" : ""}>
-                      <span>{label}</span>
-                      {description ? <small>{description}</small> : null}
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-          <a href="/resources">Resources & Insights</a>
-          <a href="#contact">Contact Us</a>
-          <a href="#request" className="request-pill">
-            Request a service
-          </a>
-        </nav>
-      </header>
-<div style={{ width: '100%', maxWidth: '100vw', overflowX: 'hidden', position: 'relative' }}></div>
       <main id="home">
-        <section className="hero">
+        <section className="hero executive-hero">
           <div className="hero-copy">
-            <span className="hero-kicker">Security services in Lagos and across Nigeria</span>
-            <h1>SECURE PEOPLE. PROTECT ASSETS. MOVE WITH CONFIDENCE.</h1>
+            <span className="hero-kicker">Elite protection across Nigeria</span>
+            <h1>Elite Security.<br />Exceptional Protection.</h1>
             <p>
-              300 Spartans delivers dependable protection, secure mobility, and discreet support for
-              businesses, families, and events that cannot afford risk. Our teams help you stay ahead
-              of threats while keeping operations smooth and professional.
+              Professional bouncers, executive protection, CPO services, event security,
+              secure mobility and premium transport—delivered with discipline, discretion and authority.
             </p>
             <div className="hero-actions">
-              <a href="#request" className="primary-link">
-                Request a quote
-              </a>
-              <a href={`tel:${phoneNumber}`} className="secondary-link">
-                Call now
-              </a>
-              <a
-                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello 300 Spartans, I would like to enquire about your security services.")}`}
-                target="_blank"
-                rel="noreferrer"
-                className="secondary-link whatsapp-link"
-              >
-                WhatsApp
-              </a>
+              <Link href="#request" className="primary-link">Request professional quotation <ArrowRight size={17} /></Link>
+              <a href="tel:+2349064982248" className="secondary-link"><Phone size={17} /> Call our team</a>
             </div>
-            <div className="hero-meta" aria-label="Trust indicators">
-              <span>Response-ready teams</span>
-              <span>Professional support</span>
-              <span>Trusted across Lagos</span>
+            <div className="hero-trust">
+              <span><Check size={15} /> Rapid mobilisation</span>
+              <span><Check size={15} /> Lagos & nationwide</span>
+              <span><Check size={15} /> Confidential service</span>
             </div>
           </div>
-
-          <div className="hero-media" aria-label="Security service imagery">
-            <img
-              src="/images/Men on suit 4.jpg"
-              alt="Security professionals"
-              className="hero-image"
-            />
+          <div className="hero-media">
+            <Image src="/images/Men on suit 4.jpg" alt="300 Spartans executive security team" fill priority sizes="(max-width: 900px) 100vw, 48vw" />
+            <div className="hero-media-panel">
+              <ShieldCheck size={22} />
+              <div><strong>Security that performs</strong><span>Vigilant. Reliable. Discreet.</span></div>
+            </div>
           </div>
         </section>
 
-        <section className="trust-strip" aria-label="Key trust points">
-          <article className="trust-item">
-            <strong>24/7</strong>
-            <span>Operational support</span>
-          </article>
-          <article className="trust-item">
-            <strong>Client-first</strong>
-            <span>Discreet, professional service</span>
-          </article>
-          <article className="trust-item">
-            <strong>Lagos-based</strong>
-            <span>Local knowledge and rapid response</span>
-          </article>
+        <section className="proof-strip" aria-label="Company highlights">
+          <article><strong>24/7</strong><span>Responsive coordination</span></article>
+          <article><strong>Elite</strong><span>Protection personnel</span></article>
+          <article><strong>Nationwide</strong><span>Secure service coverage</span></article>
+          <article><strong>Direct</strong><span>WhatsApp booking</span></article>
         </section>
 
-        <section className="intelligence-section">
-          <div className="intelligence-video">
-            <div className="intelligence-media-stage">
-              <video
-                key={homepageVideos[videoSlideIndex]}
-                autoPlay={videoSlideIndex === 0}
-                controls
-                loop
-                muted
-                playsInline
-                poster={videoSlideIndex === 0 ? "/images/Men on suit 5.jpg" : "/images/SPARTANS SECURITY.jpeg"}
-              >
-                <source src={homepageVideos[videoSlideIndex]} type="video/mp4" />
-              </video>
+        <section className="authority-section">
+          <div className="authority-media">
+            <Image src="/images/about us.jpeg" alt="300 Spartans operational leadership" fill sizes="(max-width: 900px) 100vw, 48vw" />
+          </div>
+          <div className="authority-copy">
+            <span className="eyebrow">Built for high-consequence assignments</span>
+            <h2>Control the risk.<br />Protect what matters.</h2>
+            <p>
+              We combine trained personnel, practical intelligence and disciplined field execution
+              to protect people, property, reputations and operations.
+            </p>
+            <div className="authority-list">
+              <div><span>01</span><div><strong>Purpose-built deployment</strong><p>Every assignment is assessed and tailored to your environment and risk profile.</p></div></div>
+              <div><span>02</span><div><strong>Professional operational conduct</strong><p>Disciplined teams that remain visible, calm and effective under pressure.</p></div></div>
+              <div><span>03</span><div><strong>Responsive communication</strong><p>Clear coordination from enquiry through mobilisation and close-out.</p></div></div>
             </div>
-            <div className="homepage-video-pagination" aria-label="Choose homepage video">
-              {homepageVideos.map((video, index) => (
-                <button
-                  type="button"
-                  key={video}
-                  aria-label={index === 0 ? "Show featured video" : "Show Video Show"}
-                  aria-current={index === videoSlideIndex}
-                  onClick={() => setVideoSlideIndex(index)}
-                >
-                  <span />
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="intelligence-copy">
-            <article>
-              <h2>Native Intelligence, Reimagined.</h2>
-              <p>
-                300 Spartans stands at the intersection of intuition and technology. We transform
-                local understanding into dependable protection. We monitor, adapt, and respond to
-                every threat that challenges safety and progress.
-              </p>
-            </article>
-            <article className="gold-card">
-              <h2>Protecting what matters, in every moment that matters.</h2>
-              <p>
-                We combine immediacy with intelligence, acting fast when it counts while designing
-                long-term strategies that strengthen safety, resilience, and well-being.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <section className="suit-slider" aria-label="Security team photos">
-          <div className="slider-window">
-            {sliderImages.map((image, index) => (
-              <Image
-                key={image}
-                src={image}
-                alt={
-                  image === "/images/SPARTANS SECURITY.jpeg"
-                    ? "Two 300 Spartans officers at a security post"
-                    : image === "/images/Men on suit 4.jpg"
-                      ? "Two 300 Spartans security officers at an event"
-                      : "300 Spartans security team"
-                }
-                fill
-                sizes="(max-width: 768px) 100vw, 86vw"
-                className={index === slideIndex ? "is-active" : ""}
-              />
-            ))}
-          </div>
-          <div className="slider-dots" aria-label="Choose security team photo">
-            {sliderImages.map((image, index) => (
-              <button
-                type="button"
-                className={index === slideIndex ? "is-active" : ""}
-                key={image}
-                aria-label={`Show security team photo ${index + 1}`}
-                aria-current={index === slideIndex}
-                onClick={() => setSlideIndex(index)}
-              >
-                <span />
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="value-section" aria-label="Why choose 300 Spartans">
-          <div className="section-heading">
-            <p>Why choose us</p>
-            <h2>Protection built around clarity, control, and reliable execution.</h2>
-          </div>
-          <div className="value-grid">
-            <article className="value-card">
-              <span>01</span>
-              <h3>Practical intelligence</h3>
-              <p>We assess risk in real-world conditions and build security plans that work in motion.</p>
-            </article>
-            <article className="value-card">
-              <span>02</span>
-              <h3>Professional presence</h3>
-              <p>Our teams are trained to be calm, visible, and effective in high-pressure situations.</p>
-            </article>
-            <article className="value-card">
-              <span>03</span>
-              <h3>Tailored coverage</h3>
-              <p>Every engagement is shaped around your property, people, schedule, and operational needs.</p>
-            </article>
+            <Link href="/about-us" className="text-link">Discover 300 Spartans <ArrowRight size={16} /></Link>
           </div>
         </section>
 
         <section className="services-section" id="services">
           <div className="section-heading">
-            <p>Our services</p>
-            <h2>
-              Every need is different. That's why our protection is personal.
-            </h2>
+            <div>
+              <span className="eyebrow">Our capabilities</span>
+              <h2>Protection designed around your mission.</h2>
+            </div>
+            <Link href="/services" className="text-link">View all services <ArrowRight size={16} /></Link>
           </div>
           <div className="service-grid">
-            {services.map((service) => (
-              <article className="service-card" id={slugify(service.title)} key={service.title}>
-                <div className="service-card-icon">
-                  <service.Icon size={28} />
-                </div>
-                <div className="service-copy service-copy-card">
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <a href={service.href} className="service-link-button">
-                    View service
-                  </a>
-                </div>
-              </article>
+            {serviceItems.map((service) => {
+              const Icon = iconForService(service.slug);
+              return (
+                <Link href={service.href} className="service-card" key={service.slug}>
+                  <div className="service-card-media">
+                    <Image src={service.image} alt={service.title} fill sizes="(max-width: 760px) 100vw, 33vw" />
+                    <span><Icon size={20} /></span>
+                  </div>
+                  <div className="service-card-copy">
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                    <span className="service-card-link">Explore service <ChevronRight size={15} /></span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="deployments-section">
+          <div className="deployment-heading">
+            <span className="eyebrow">Operational experience</span>
+            <h2>Our deployments</h2>
+            <p>Professional coverage for corporate, private, executive and specialist assignments.</p>
+          </div>
+          <div className="deployment-grid">
+            {deploymentItems.map((item, index) => (
+              <button
+                type="button"
+                className={index === slideIndex ? "deployment-card is-active" : "deployment-card"}
+                key={item.label}
+                onClick={() => setSlideIndex(index)}
+              >
+                <Image src={item.image} alt={item.label} fill sizes="(max-width: 760px) 100vw, 25vw" />
+                <span>{item.label}</span>
+              </button>
             ))}
           </div>
+          <Link href="/deployments" className="primary-link">View deployment portfolio <ArrowRight size={17} /></Link>
         </section>
 
-        <section className="serve" id="serve">
-          <div className="section-heading">
-            <p>Who we serve</p>
-            <h2>Protection for individuals, enterprises, public institutions, and major operations.</h2>
+        <section className="client-band">
+          <div>
+            <span className="eyebrow">Who we serve</span>
+            <h2>Trusted delivery for demanding environments.</h2>
           </div>
-          <ul>
-            <li>Corporate offices and commercial facilities</li>
-            <li>High-value individuals and family estates</li>
-            <li>Government and public-sector environments</li>
-            <li>Events, transport routes, and active operations</li>
-          </ul>
+          <div className="client-types">
+            <span>Corporate & institutions</span>
+            <span>VIP & executive clients</span>
+            <span>Event planners</span>
+            <span>International visitors</span>
+          </div>
         </section>
 
-        <section className="testimonials" id="resources">
-          <div className="section-heading align-left">
-            <p>WHAT WE LOVE TO HEAR FROM OUR CLIENTS</p>
-            <h2>The best part of our work is hearing how we've made a difference.</h2>
+        <section className="testimonials">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">Client confidence</span>
+              <h2>Professional service. Personal accountability.</h2>
+            </div>
+            <div className="rating-summary"><Star size={17} fill="currentColor" /><strong>Client feedback</strong></div>
           </div>
           <div className="testimonial-grid">
             {testimonials.map((item) => (
               <article className="testimonial-card" key={item.name}>
-                <p>"{item.quote}"</p>
-                <div>
-                  <Image src={item.image} alt={item.name} width={58} height={58} />
-                  <span>
-                    <strong>{item.name}</strong>
-                    {item.location}
-                  </span>
+                <div className="stars" aria-label="Five star feedback">
+                  {[1, 2, 3, 4, 5].map((star) => <Star key={star} size={14} fill="currentColor" />)}
+                </div>
+                <p>“{item.quote}”</p>
+                <div className="testimonial-person">
+                  <Image src={item.image} alt="" width={52} height={52} />
+                  <span><strong>{item.name}</strong>{item.context}</span>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        {/* RESTRUCTURED FORM TO MATCH PREMIUM LAYOUT */}
+        <section className="contract-band">
+          <div>
+            <Globe2 size={30} />
+            <span>International clients & corporate contracts</span>
+            <h2>One trusted security partner, tailored to every assignment.</h2>
+          </div>
+          <div className="contract-actions">
+            <Link href="/corporate" className="primary-link">Corporate enquiries <ArrowRight size={17} /></Link>
+            <Link href="/international" className="secondary-link">International clients <Globe2 size={17} /></Link>
+          </div>
+        </section>
+
         <section className="request-section" id="request">
-          <h2>Request Service</h2>
-          <p>Get in touch with our team for enquiries or consultations.</p>
-          
+          <div className="request-copy">
+            <span className="eyebrow">Secure your deployment</span>
+            <h2>Request a professional security quotation.</h2>
+            <p>Tell us what you need. Our team will prepare the right personnel, plan and quotation for your assignment.</p>
+            <div className="contact-quick">
+              <a href="tel:+2349064982248"><Phone size={18} /><span><small>Call</small>+234 906 498 2248</span></a>
+              <a href="https://wa.me/2349064982248" target="_blank" rel="noreferrer"><Users size={18} /><span><small>WhatsApp</small>Direct response</span></a>
+              <div><Clock3 size={18} /><span><small>Availability</small>24/7 coordination</span></div>
+            </div>
+          </div>
           <form onSubmit={handleFormSubmit} className="request-form">
-            <div className="form-group">
-              <label htmlFor="name">Your name <b>*</b></label>
-              <input 
-                type="text" 
-                id="name"
-                name="name"
-                placeholder="Enter name" 
-                required 
-                value={formData.name}
-                onChange={handleInputChange}
-              />
+            <div className="form-grid">
+              <label><span>Your name *</span><input name="name" value={formData.name} onChange={handleInputChange} required placeholder="Full name" /></label>
+              <label><span>Phone / WhatsApp *</span><input name="phone" value={formData.phone} onChange={handleInputChange} required placeholder="+234..." /></label>
+              <label><span>Email address</span><input type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="name@company.com" /></label>
+              <label><span>Service required *</span><select name="service" value={formData.service} onChange={handleInputChange} required><option value="">Choose a service</option>{serviceItems.map((service) => <option value={service.title} key={service.slug}>{service.title}</option>)}</select></label>
+              <label><span>Assignment date *</span><input type="date" name="date" value={formData.date} onChange={handleInputChange} required /></label>
+              <label><span>Location *</span><input name="location" value={formData.location} onChange={handleInputChange} required placeholder="Venue or city" /></label>
+              <label><span>Officers required</span><input name="officers" value={formData.officers} onChange={handleInputChange} placeholder="Estimated number" /></label>
+              <label><span>Duration</span><input name="duration" value={formData.duration} onChange={handleInputChange} placeholder="Hours or days" /></label>
+              <label className="full"><span>Budget range (optional)</span><select name="budget" value={formData.budget} onChange={handleInputChange}><option value="">Prefer not to say</option><option value="To be discussed">To be discussed</option><option value="Short-term assignment">Short-term assignment</option><option value="Recurring contract">Recurring contract</option></select></label>
+              <label className="full"><span>Assignment details *</span><textarea name="message" value={formData.message} onChange={handleInputChange} required placeholder="Describe the assignment, schedule and any special requirements." /></label>
             </div>
-            
-            <div className="form-group">
-              <label htmlFor="email">Email address <b>*</b></label>
-              <input 
-                type="email" 
-                id="email"
-                name="email"
-                placeholder="Enter Email" 
-                required 
-                value={formData.email}
-                onChange={handleInputChange}
-              />
-            </div>
-            
-            <div className="form-group full">
-              <label htmlFor="service">Select service(s) <b>*</b></label>
-              <select 
-                id="service"
-                name="service"
-                required 
-                value={formData.service}
-                onChange={handleInputChange}
-              >
-                <option value="" disabled>
-                  Choose service(s)
-                </option>
-                {services.map((service) => (
-                  <option key={service.title} value={service.title}>
-                    {service.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-            
-            <div className="form-group full">
-              <label htmlFor="message">How can we help you? <b>*</b></label>
-              <textarea 
-                id="message"
-                name="message"
-                placeholder="Enter message" 
-                required 
-                value={formData.message}
-                onChange={handleInputChange}
-              />
-            </div>
-            
-            <button type="submit">
-              <Send size={17} /> Send request
-            </button>
-            {formStatus ? (
-              <p className="form-status" role="status">
-                {formStatus}
-              </p>
-            ) : null}
+            <button type="submit" className="primary-link">Send via WhatsApp <ArrowRight size={17} /></button>
+            {formStatus && <p className="form-status" role="status">{formStatus}</p>}
           </form>
         </section>
       </main>

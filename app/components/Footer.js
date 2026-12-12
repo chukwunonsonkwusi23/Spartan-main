@@ -9,25 +9,25 @@ export default function Footer() {
       <div className="footer-main">
         <div>
           <Image src="/images/logo.jpg" alt="300 Spartans logo" width={72} height={72} />
-          <h3>+234-906-498-2248</h3>
-          <p>19B, Mobolaji Bank Anthony Way, Ikeja, Lagos, Nigeria.</p>
+          <h3>Elite Security. Exceptional Protection.</h3>
+          <p>19B, Mobolaji Bank Anthony Way, Ikeja, Lagos, Nigeria</p>
+          <a href="tel:+2349064982248">+234 906 498 2248</a>
         </div>
 
         <div>
-          <h4>About 300 Spartans</h4>
+          <h4>Company</h4>
           <Link href="/">Home</Link>
           <Link href="/about-us">About us</Link>
-          <Link href="/about-us">Company Overview</Link>
           <Link href="/services">Our Services</Link>
-          <a href="tel:+2349064982248">Call +2349064982248 </a>
+          <Link href="/deployments">Deployments</Link>
         </div>
 
         <div>
-          <h4>Our solutions</h4>
-          <Link href="/services/physical-security">Physical-security</Link>
-          <Link href="/services/secured-mobility">Secured-mobility</Link>
-          <Link href="/services/mobile-car-rental">Mobile Car Rental</Link>
-          <Link href="/services/luxury-car-rental">Luxury Car Rental</Link>
+          <h4>Enquiries</h4>
+          <Link href="/corporate">Corporate contracts</Link>
+          <Link href="/international">International clients</Link>
+          <Link href="/resources">Resources & insights</Link>
+          <Link href="/#request">Request a quotation</Link>
         </div>
 
         <div>
