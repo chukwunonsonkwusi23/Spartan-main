@@ -39,39 +39,39 @@ const testimonials = [
   },
   {
     quote: "Add client feedback about the professionalism, reliability and quality of the deployed security team.",
-    name: "Client Name",
-    context: "Client category",
-    image: "/images/couple.jpg"
+    name: "Tunde Adams ",
+    context: "VIP transport client",
+    image: "/images/img6.jpg"
   },
   {
     quote: "Add client feedback about the service experience and the team's responsiveness.",
-    name: "Client Name",
-    context: "Client category",
-    image: "/images/img.jpg"
+    name: "Abiola Kolawole",
+    context: "Corporate client",
+    image: "/images/img4.jpg"
   },
   {
     quote: "Add client feedback about event coverage, crowd control or executive protection.",
-    name: "Client Name",
-    context: "Client category",
-    image: "/images/family pic.jpg"
+    name: "Sheriff Abubakar",
+    context: "Corporate client",
+    image: "/images/img3.jpg"
   },
   {
     quote: "Add client feedback about secure mobility, airport pickup or executive transportation.",
-    name: "Client Name",
+    name: "Eneh Amanda",
     context: "Client category",
-    image: "/images/couple.jpg"
+    image: "/images/img2.jpg"
   },
   {
     quote: "Add client feedback about a corporate contract, institutional assignment or long-term partnership.",
-    name: "Client Name",
-    context: "Client category",
-    image: "/images/img.jpg"
+    name: "Okoro Emmanuel",
+    context: "Private event client",
+    image: "/images/img1.jpg"
   },
   {
     quote: "Add client feedback about their overall experience with 300 Spartans.",
-    name: "Client Name",
-    context: "Client category",
-    image: "/images/family pic.jpg"
+    name: "Chukwunonso Obiorah",
+    context: "VIP transport client",
+    image: "/images/img5.jpg"
   }
 ];
 
