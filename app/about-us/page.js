@@ -134,7 +134,7 @@ export default function AboutUsPage() {
 
         <article className="info-card">
           <div className="info-card-media">
-            <Image src="/images/PHOTO-2026-06-16-13-12-37 3.jpg" alt="Commitment to excellence" fill sizes="100vw" />
+            <Image src="/images/PHOTO-2026-06-16-13-12-37 2.jpg" alt="Commitment to excellence" fill sizes="100vw" />
           </div>
           <div className="info-card-text">
             <span>Our Competitive Advantage</span>

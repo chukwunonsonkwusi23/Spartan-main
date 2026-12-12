@@ -38,37 +38,37 @@ const testimonials = [
     image: "/images/family pic.jpg"
   },
   {
-    quote: "Add client feedback about the professionalism, reliability and quality of the deployed security team.",
+    quote: "I was impressed by the professionalism and attention to detail shown by the 300 Spartans team.",
     name: "Tunde Adams ",
     context: "VIP transport client",
     image: "/images/img6.jpg"
   },
   {
-    quote: "Add client feedback about the service experience and the team's responsiveness.",
+    quote: "They are the best when it comes to protection and services, i love their professionalism.",
     name: "Abiola Kolawole",
     context: "Corporate client",
     image: "/images/img4.jpg"
   },
   {
-    quote: "Add client feedback about event coverage, crowd control or executive protection.",
+    quote: "One of the best Security services available.",
     name: "Sheriff Abubakar",
     context: "Corporate client",
     image: "/images/img3.jpg"
   },
   {
-    quote: "Add client feedback about secure mobility, airport pickup or executive transportation.",
+    quote: "Top notch professionalism. they are very good, i believe in the reviews.",
     name: "Eneh Amanda",
-    context: "Client category",
+    context: "Personal security client",
     image: "/images/img2.jpg"
   },
   {
-    quote: "Add client feedback about a corporate contract, institutional assignment or long-term partnership.",
+    quote: "Their services are wonderful. i paid for a job and i was satisfied with the overall services rendered.",
     name: "Okoro Emmanuel",
     context: "Private event client",
     image: "/images/img1.jpg"
   },
   {
-    quote: "Add client feedback about their overall experience with 300 Spartans.",
+    quote: "One of the best available.",
     name: "Chukwunonso Obiorah",
     context: "VIP transport client",
     image: "/images/img5.jpg"
